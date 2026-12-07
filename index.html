@@ -49,11 +49,19 @@ footer img{width:200px;height:auto;border-radius:6px;display:block;margin:0 auto
 .rv{opacity:0;transform:translateY(16px);transition:opacity .7s,transform .7s}.rv.in{opacity:1;transform:none}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}.rv{opacity:1;transform:none}}
 @media(max-width:760px){.hero,.grid{grid-template-columns:1fr}nav a:not(.cta){display:none}.stage{order:-1}}
-</style></head><body>
-<nav><div class="wrap"><a href="#top" aria-label="Huislichtje home" style="margin:0"><img src="logo.png" alt="Huislichtje"></a><div><a href="#how">How it works</a><a href="#story">Story</a><a class="cta" href="#order">Order</a></div></div></nav>
+#intro{position:fixed;inset:0;z-index:50;background:#2b2224;color:#f0d08f;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;text-align:center;padding:24px;transition:opacity .8s,visibility .8s}
+#intro.out{opacity:0;visibility:hidden}
+#intro img{width:min(380px,78vw);height:auto;animation:ii 1.2s ease both}
+#intro p{margin:0;letter-spacing:.2em;text-transform:uppercase;font-size:.85rem;animation:ii 1.2s .4s ease both}
+#intro button{background:#f0d08f;color:#2b2224;animation:ii 1.2s .8s ease both}
+@keyframes ii{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+body.lock{overflow:hidden}.wm{display:inline-block;font-family:Bevan,Georgia,serif;color:#f0d08f;background:#2b2224;padding:10px 16px;border-radius:6px}
+</style></head><body class="lock">
+<div id="intro" role="dialog" aria-label="Welcome to Huislichtje"><img data-logo="1" alt="Huislichtje logo, established 2026"><p>Little canal house lights</p><button id="enter">Enter the shop</button></div>
+<nav><div class="wrap"><a href="#top" aria-label="Huislichtje home" style="margin:0"><img data-logo="1" alt="Huislichtje"></a><div><a href="#how">How it works</a><a href="#story">Story</a><a class="cta" href="#order">Order</a></div></div></nav>
 <main id="top">
 <div class="wrap"><section class="hero">
-<div><img class="herologo" src="logo.png" alt="Huislichtje logo, established 2026"><p class="eyebrow">Handmade &middot; 3D printed &middot; Est. 2026</p>
+<div><img class="herologo" data-logo="1" alt="Huislichtje logo, established 2026"><p class="eyebrow">Handmade &middot; 3D printed &middot; Est. 2026</p>
 <h1>A canal house that glows.</h1>
 <p class="lead">Huislichtje is a little Amsterdam canal house with arched windows, a lattice door and a stoop. Slide a tealight into each of its two floors through the back and every window lights up.</p>
 <div class="order" id="order"><div class="price">$25<small>per house</small></div>
@@ -66,10 +74,12 @@ footer img{width:200px;height:auto;border-radius:6px;display:block;margin:0 auto
 <div class="step rv"><span class="n">2</span><h3>Slide in a light</h3><p>Place a tealight or small LED candle on each floor and set the house on a windowsill or shelf.</p></div>
 <div class="step rv"><span class="n">3</span><h3>Watch it glow</h3><p>The light shines through the windowpanes, so the whole house looks lived in after dark.</p></div></div></div></section>
 <div class="wrap"><section class="story rv" id="story"><h2>Inspired by the canals</h2><p>The narrow, tall houses along Amsterdam&rsquo;s canals each have their own face. Huislichtje turns that look into a small light for your home, printed in one piece with every window, door and step.</p></section>
-<section class="closing rv"><img src="logo.png" alt="Huislichtje"><h2>Bring a little house home</h2><p>$25 each. Collect a few and line them up like a canal street.</p><p><a href="#order" style="color:inherit"><button>Back to order</button></a></p></section></div>
+<section class="closing rv"><img data-logo="1" alt="Huislichtje"><h2>Bring a little house home</h2><p>$25 each. Collect a few and line them up like a canal street.</p><p><a href="#order" style="color:inherit"><button>Back to order</button></a></p></section></div>
 </main>
-<footer><img src="logo.png" alt="Huislichtje logo">Huislichtje &middot; Established 2026</footer>
+<footer><img data-logo="1" alt="Huislichtje logo">Huislichtje &middot; Established 2026</footer>
 <script>
+(function(){var L="logo.png";document.querySelectorAll('img[data-logo]').forEach(function(m){m.onerror=function(){var s=document.createElement('span');s.className='wm';s.textContent='HUISLICHTJE';m.replaceWith(s)};m.src=L})})();
+(function(){var i=document.getElementById('intro'),e=document.getElementById('enter');function go(){i.classList.add('out');document.body.classList.remove('lock')}e.onclick=go;setTimeout(go,4500);e.focus()})();
 var n=1,P=25;function u(){document.getElementById('n').textContent=n;document.getElementById('t').textContent='$'+n*P}
 document.getElementById('m').onclick=function(){if(n>1){n--;u()}};document.getElementById('p').onclick=function(){if(n<20){n++;u()}};
 document.getElementById('add').onclick=function(){document.getElementById('msg').textContent='Bedankt! Je bestelling: '+n+' Huislichtje'+(n>1?'s':'')+' voor $'+n*P+'. Online betalen is nog niet beschikbaar.'};
@@ -86,11 +96,15 @@ S.add(new THREE.AmbientLight(0xffffff,.65));
 var d=new THREE.DirectionalLight(0xfff1d6,.8);d.position.set(4,8,6);S.add(d);
 var W=2.4,D=2,H=6.4,G=new THREE.Group(),M=function(c,r){return new THREE.MeshStandardMaterial({color:c,roughness:r||.85})};
 function box(w,h,dp,x,y,z,m){var o=new THREE.Mesh(new THREE.BoxGeometry(w,h,dp),m);o.position.set(x,y,z);G.add(o);return o}
-var stone=M(0xdccfae),dark=M(0x3a2d22),trim=M(0xf0d08f);
+var stone=M(0xa5392c),dark=M(0x3a2d22),trim=M(0x8f3226),white=M(0xf8f8f2,.6),doorM=M(0x6b4226,.8);
+var bc=document.createElement('canvas');bc.width=bc.height=256;var bx=bc.getContext('2d');bx.fillStyle='#c8b8a4';bx.fillRect(0,0,256,256);
+for(var r=0;r<8;r++)for(var c=-1;c<4;c++){var ox=(r%2)*32,sh=Math.floor(Math.random()*30)-15;bx.fillStyle='rgb('+(165+sh)+','+(58+sh/2)+','+(44+sh/3)+')';bx.fillRect(c*64+ox+2,r*32+2,60,28)}
+var bt=new THREE.CanvasTexture(bc);bt.wrapS=bt.wrapT=THREE.RepeatWrapping;
+function brick(rx,ry){var tx=bt.clone();tx.needsUpdate=true;tx.repeat.set(rx,ry);return new THREE.MeshStandardMaterial({map:tx,roughness:.9})}
 var t=.2,ow=1.4,oh=1.7;
-box(W,H,t,0,H/2,D/2-t/2,stone);box(t,H,D,-(W/2-t/2),H/2,0,stone);box(t,H,D,W/2-t/2,H/2,0,stone);
-box((W-ow)/2,H,t,-(ow/2+(W-ow)/4),H/2,-D/2+t/2,stone);box((W-ow)/2,H,t,ow/2+(W-ow)/4,H/2,-D/2+t/2,stone);
-box(ow,.3,t,0,1.85,-D/2+t/2,stone);box(ow,H-3.6,t,0,3.6+(H-3.6)/2,-D/2+t/2,stone);box(W,.2,D,0,1.9,0,stone);box(W,.15,D,0,.075,0,stone);box(W,.15,D,0,H-.075,0,stone);
+box(W-2*t,H,t,0,H/2,D/2-t/2,[stone,stone,stone,stone,brick((W-2*t)/1.5,H/1.5),stone]);box(t,H,D,-(W/2-t/2),H/2,0,[stone,brick(D/1.5,H/1.5),stone,stone,brick(t/1.5,H/1.5),stone]);box(t,H,D,W/2-t/2,H/2,0,[brick(D/1.5,H/1.5),stone,stone,stone,brick(t/1.5,H/1.5),stone]);
+box((W-2*t-ow)/2,H,t,-(ow/2+(W-2*t-ow)/4),H/2,-D/2+t/2,stone);box((W-2*t-ow)/2,H,t,ow/2+(W-2*t-ow)/4,H/2,-D/2+t/2,stone);
+box(ow,.3,t,0,1.85,-D/2+t/2,stone);box(ow,H-3.6,t,0,3.6+(H-3.6)/2,-D/2+t/2,stone);box(W-2*t,.2,D-2*t,0,1.9,0,stone);box(W-2*t,.15,D-2*t,0,.075,0,stone);box(W-2*t,.15,D-2*t,0,H-.075,0,stone);
 var cup=new THREE.Mesh(new THREE.CylinderGeometry(.38,.34,.2,24),new THREE.MeshStandardMaterial({color:0xc9ccd1,metalness:.7,roughness:.35}));cup.position.set(0,.25,-.2);G.add(cup);
 var wax=new THREE.Mesh(new THREE.CylinderGeometry(.32,.32,.04,24),M(0xfff3d6,.6));wax.position.set(0,.36,-.2);G.add(wax);
 var flame=new THREE.Mesh(new THREE.SphereGeometry(1,12,12),new THREE.MeshBasicMaterial({color:0xffd27a}));flame.scale.set(.06,.15,.06);flame.position.set(0,.5,-.2);G.add(flame);
@@ -100,20 +114,20 @@ var flame2=flame.clone();flame2.position.y=2.35;G.add(flame2);
 var inner2=new THREE.PointLight(0xffb347,1.6,7);inner2.position.set(0,2.7,-.2);G.add(inner2);
 var panes=[],on=true;
 var rs=new THREE.Shape();rs.moveTo(-W/2,0);rs.lineTo(W/2,0);rs.lineTo(0,1.2);rs.closePath();
-var roof=new THREE.Mesh(new THREE.ExtrudeGeometry(rs,{depth:D,bevelEnabled:false}),M(0xb9a87f));roof.position.set(0,H,-D/2);G.add(roof);
-box(W+.1,1.1,.22,0,H+.45,D/2-.11,stone);box(W+.2,.12,.3,0,H-.05,D/2-.1,trim);
+var roof=new THREE.Mesh(new THREE.ExtrudeGeometry(rs,{depth:D-.22,bevelEnabled:false}),M(0x8a2f25));roof.position.set(0,H,-D/2);G.add(roof);
+box(W,1,.22,0,H+.5,D/2-.11,[stone,stone,stone,stone,brick(W/1.5,1/1.5),stone]);box(W+.2,.12,.3,0,H+.05,D/2-.1,trim);
 box(.45,1.5,.45,.5,H+1,-.3,stone);box(.55,.1,.55,.5,H+1.78,-.3,trim);
 function arch(w,h,r){var s=new THREE.Shape();s.moveTo(-w/2,0);s.lineTo(w/2,0);s.lineTo(w/2,h-r);s.absarc(0,h-r,r,0,Math.PI,false);s.lineTo(-w/2,0);return s}
 function win(x,y,w,h){
-var f=new THREE.Mesh(new THREE.ExtrudeGeometry(arch(w+.16,h+.08,(w+.16)/2),{depth:.06,bevelEnabled:false}),trim);f.position.set(x,y-.04,D/2);G.add(f);
+var f=new THREE.Mesh(new THREE.ExtrudeGeometry(arch(w+.16,h+.08,(w+.16)/2),{depth:.06,bevelEnabled:false}),white);f.position.set(x,y-.04,D/2);G.add(f);
 var pm=new THREE.MeshBasicMaterial({color:0xffc766});panes.push(pm);var p=new THREE.Mesh(new THREE.ShapeGeometry(arch(w,h,w/2)),pm);p.position.set(x,y,D/2+.07);G.add(p);
-box(.035,h,.02,x,y+h/2,D/2+.09,dark);box(.035,h,.02,x-w/4,y+h/2,D/2+.09,dark);box(.035,h,.02,x+w/4,y+h/2,D/2+.09,dark);
-for(var i=1;i<4;i++)box(w,.035,.02,x,y+h*i/4,D/2+.09,dark)}
+box(.035,h,.02,x,y+h/2,D/2+.09,white);box(.035,h,.02,x-w/4,y+h/2,D/2+.09,white);box(.035,h,.02,x+w/4,y+h/2,D/2+.09,white);
+for(var i=1;i<4;i++)box(w,.035,.02,x,y+h*i/4,D/2+.09,white)}
 win(0,4.7,.7,1.15);
 [3.25,1.95].forEach(function(y){win(-.6,y,.55,1);win(.6,y,.55,1)});
-box(.7,1.35,.06,0,.45+.675,D/2+.03,dark);
-for(var k=-1;k<=1;k+=2){var sl=box(.04,1.5,.02,0,1.1,D/2+.07,M(0xf0d08f));sl.rotation.z=k*.45}
-for(var i=0;i<3;i++)box(1.3,.15*(i+1),.3,0,.075*(i+1),D/2+.15+(2-i)*.3,M(0xcdbf9d));
+box(.7,1.35,.06,0,.45+.675,D/2+.03,doorM);
+for(var k=-1;k<=1;k+=2){var sl=box(.04,1.5,.02,0,1.1,D/2+.07,M(0x4a2c17));sl.rotation.z=k*.45}
+for(var i=0;i<3;i++)box(1.46,.15*(i+1),.3,0,.075*(i+1),D/2+.15+(2-i)*.3,M(0x93352a));
 box(.14,.7,1,-.8,.35,D/2+.5,stone);box(.14,.7,1,.8,.35,D/2+.5,stone);
 G.position.y=-H/2-.3;var pivot=new THREE.Group();pivot.add(G);S.add(pivot);
 var gl=new THREE.PointLight(0xffb347,.8,8);gl.position.set(0,0,3);S.add(gl);
